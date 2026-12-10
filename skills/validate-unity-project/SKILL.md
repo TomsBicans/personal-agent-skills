@@ -1,0 +1,11 @@
+---
+name: validate-unity-project
+description: Compile Unity scripts and run focused Unity Edit Mode, Play Mode, or integration tests. Use to verify Unity code, scenes, prefabs, assets, and gameplay behavior.
+---
+
+# Validate Unity projects
+
+1. Locate the intended project root, read the Editor version from `ProjectSettings/ProjectVersion.txt`, and check the repository's validation instructions and CI commands. Use the matching Editor and the project's runner where available. Keep a single active job per checkout and use the exact checkout the user wants validated. For a project already open in the Editor, use its documented integration or Test Runner. If the checkout is locked and there is no usable in-Editor path, use an isolated checkout of the intended revision when practical.
+2. Select the checks that exercise the change. Use compile diagnostics for a compile-only request. Use the repository's pure C# tests for standalone logic when available, Edit Mode for synchronous component and asset checks, and Play Mode for lifecycle, scene wiring, physics, or runtime behavior. Include affected callers or integration scenarios when narrower tests miss them. Follow any wider checks required by repository policy or CI.
+3. For a compile-only check, refresh and wait for compilation to finish, then inspect current compiler diagnostics. When there is no project wrapper and the Editor is closed, use the installed Unity Test Framework for automated tests. Verify the flags for the installed package version. A typical invocation uses `-batchmode -projectPath <root> -runTests -testPlatform <EditMode-or-PlayMode> -testResults <fresh.xml> -logFile <log>` and an optional `-testFilter`. Leave `-quit` out unless the runner documents that it waits for tests to finish. Use graphics settings compatible with the selected tests.
+4. Verify the matching log and test results. Confirm expected tests ran and report skipped tests, zero-test selections, import or compile failures, and timeouts accurately. Check whether a timed-out run is still active before retrying. Report the Unity version, exact suite and selection, revision or working tree tested, outcome, and result paths. For player packaging or a packaged-player smoke test, use the [Unity build skill](../build-unity-player/SKILL.md).
