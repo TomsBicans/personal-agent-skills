@@ -30,4 +30,6 @@ python manage_skills.py check --dest "./local skills"
 
 `check` compares the contents and paths of files in the repository's skill folders against their installed copies. It reports missing, changed, and extra entries within those folders. It exits with status `0` when they match, `1` when they differ, and `2` when it cannot complete the comparison.
 
+Both commands group results by skill and list matching files even when every skill is up to date. Changed UTF-8 files show before and after character counts, the number of lines added and removed, and a unified diff from the installed copy to the repository copy. Character counts include line endings. Differences limited to line endings are flagged explicitly. Binary and non-UTF-8 files show byte counts. After copying files, `install` reports them as `Added` or `Updated` and shows the changes it applied.
+
 Edit and commit the files under `skills/` to carry changes to another computer. After pulling those changes there, run `make install` and `make check`.
