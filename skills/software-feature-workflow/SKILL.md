@@ -1,6 +1,6 @@
 ---
 name: software-feature-workflow
-description: Run a Git feature branch from checkout through implementation, validation, handoff, and approved merge. Use to start or resume feature work, publish an early draft, or coordinate review and user testing.
+description: Start or resume a Git feature branch, publish a draft PR, hand off a branch for review or testing, mark a PR ready, or merge an approved revision.
 ---
 
 # Software feature workflow
