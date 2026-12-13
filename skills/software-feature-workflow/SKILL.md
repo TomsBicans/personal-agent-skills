@@ -1,11 +1,20 @@
 ---
 name: software-feature-workflow
-description: Start or resume a Git feature branch, publish a draft PR, hand off a branch for review or testing, mark a PR ready, or merge an approved revision.
+description: Implement or resume a repository task, start a Git feature branch, publish a draft PR, hand off for review or testing, mark a PR ready, or merge an approved revision.
 ---
 
 # Software feature workflow
 
 Read the repository guidance for branch naming, setup, checks, builds, and merge policy. Run the stages the user requested. A request to start a local feature alone authorizes local work. Draft publication, marking ready, and merging follow the user's authorization for those stages.
+
+## Work linked to a task
+
+When given a repository task, read its latest record and follow the [task lifecycle and checkpoint guidance](../software-task-management/SKILL.md). Leave ordinary feature requests free of task paperwork.
+
+- Resolve the ID across the current checkout and existing feature worktrees before creating a branch. Check scope, dependencies and acceptance. Surface material gaps before implementing. Resume from actual work and the checkpoint.
+- Ensure the approved record is available in the implementation checkout. If it exists only as a local edit elsewhere, preserve the original and bring the task into the feature worktree without overwriting divergent edits. Identify the authoritative copy in the handoff.
+- Set `in-progress` on start or resume. Checkpoint meaningful milestones and any pause or blocker. At handoff, record `review` with verification results and remaining acceptance steps. Tie evidence to the revision tested. Avoid changing a published revision just to record its own SHA.
+- Record `done` only after confirming required acceptance and integration. Task status never authorizes publishing or merging.
 
 ## Start or resume
 

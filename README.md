@@ -1,6 +1,22 @@
 # Personal agent skills
 
-Reusable Codex skills for feature branches, GitHub pull requests and reviews, and Unity builds and validation. Each folder under `skills/` is a complete skill, including any references or scripts it needs.
+Reusable Codex skills for repository tasks, feature branches, GitHub pull requests and reviews, and Unity builds and validation.
+
+## From idea to feature
+
+After installation, open Codex in the target project. Try these prompts in separate turns, substituting the ID returned by the first prompt.
+
+```text
+$software-task-management When I reopen a saved game I'd like to see where I left off. Maybe show the last checkpoint on the load screen. Check for overlap and draft this for review.
+$software-task-management Use the existing checkpoint name. Keep the current layout. Approve TASK-001 for development.
+$software-feature-workflow Start TASK-001 locally.
+$software-task-management Pause TASK-001 and save a checkpoint.
+$software-task-management What needs my attention?
+$software-feature-workflow Resume TASK-001 and hand it off for playtesting.
+$software-task-management Check acceptance and integration for TASK-001 and finalize it if complete.
+```
+
+Tasks live in `docs/tasks/` as Markdown. Approving a task leaves it ready for a separate implementation request. Pause in the working session and resume from the feature checkout. Local changes stay in that checkout until shared through Git. Status reports reflect saved checkpoints. No background service runs.
 
 ## Install and check
 
