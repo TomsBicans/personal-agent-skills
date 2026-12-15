@@ -12,11 +12,13 @@ $software-task-management Use the existing checkpoint name. Keep the current lay
 $software-feature-workflow Start TASK-001 locally.
 $software-task-management Pause TASK-001 and save a checkpoint.
 $software-task-management What needs my attention?
-$software-feature-workflow Resume TASK-001 and hand it off for playtesting.
-$software-task-management Check acceptance and integration for TASK-001 and finalize it if complete.
+$software-feature-workflow Resume TASK-001, publish a draft PR and hand it off for playtesting.
+$software-task-management The playtest passed. Finalize TASK-001 and push the docs commit to the same PR. I'll merge manually.
 ```
 
 Tasks live in `docs/tasks/` as Markdown. Approving a task leaves it ready for a separate implementation request. Pause in the working session and resume from the feature checkout. Local changes stay in that checkout until shared through Git. Status reports reflect saved checkpoints. No background service runs.
+
+Finalize before merging. The final docs commit records `done` against the accepted implementation SHA. Check CI and approvals on the new PR head before merging manually. The PR tracks integration, so no follow-up push to the base branch is needed. A bare “finalize” keeps the commit local unless publication is already authorized.
 
 ## Install and check
 

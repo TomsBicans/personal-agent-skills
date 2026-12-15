@@ -1,6 +1,6 @@
 ---
 name: software-task-management
-description: Turn a brain dump into a reviewable repository task, reconcile overlapping ideas, inspect the backlog, approve scope, checkpoint or pause work, and record acceptance under docs/tasks/. Use software-feature-workflow for implementation.
+description: Turn a brain dump into a reviewable repository task, reconcile overlapping ideas, inspect the backlog, approve scope, checkpoint or pause work, and finalize accepted tasks in the feature PR before merge. Use software-feature-workflow for implementation.
 ---
 
 # Software task management
@@ -46,7 +46,7 @@ Apply the requested transitions and report the resulting state. A single instruc
 | `paused` | Work intentionally suspended with a checkpoint. |
 | `blocked` | Work cannot proceed. Record the blocker, what would resolve it and the next step. Resume when resolved and requested. |
 | `review` | Implementation handed off with evidence and outstanding acceptance checks. Return to `in-progress` for requested revisions. |
-| `done` | Required checks, acceptance and project integration are confirmed. Record the outcome and relevant revision or PR. |
+| `done` | The recorded implementation passed required verification and acceptance. Report integration separately from Git or the PR. |
 | `cancelled` | User abandoned the work. Preserve the reason and any partial work. |
 
 For status reports, group tasks by state with IDs, titles, blockers and next actions. Check known feature worktrees for newer checkpoints. Flag conflicting records or missing evidence. A recorded state cannot prove a session is still running.
@@ -57,4 +57,12 @@ On start or resume, pass the task ID, record and requested actions to the featur
 
 At meaningful milestones, pause, blockage or review, update a compact checkpoint in the record. Include the branch or worktree, revision and uncommitted changes, completed work, important decisions, checks and gaps, and the next concrete action. Mark acceptance items only with evidence. Keep enough context for a fresh session to continue. A pause request in another session cannot itself halt a running worker.
 
-On completion, retain the record in place unless the project archives tasks elsewhere. Update relevant permanent documentation when behavior or architecture changed. After merge, record completion in the integrated checkout or an appropriate follow-up according to repository policy. Preserve the reviewed revision. Report any local-only updates or pending publication.
+## Finalize in the feature branch
+
+Treat “finalize TASK-…” as a request to finish the documentation in the same PR or merge request before merge. Use the feature workflow for Git operations. Respect explicit limits such as “prepare only.”
+
+1. Identify the accepted implementation commit. Verify applicable local tests, CI results and required human acceptance against that revision. Check for intervening changes. If evidence is missing, checks failed or the implementation changed, keep the task in `review` and resolve or report the gap. A request to finalize alone does not establish that a playtest passed.
+2. Record `done`, the outcome, tested SHA, actual results and PR or MR link if available. Update relevant permanent docs. Leave merge status to the host so the record stays accurate after integration.
+3. Make one documentation-only commit on the feature branch. Include only the task and related documentation. Push to the same branch when authorized. Report the new head, publication state and outstanding merge checks. Never infer permission to publish, change readiness or merge from finalization.
+
+On repeat requests, reuse an accurate completion record. After merge, verify integration and report it without another commit. If a legacy task still needs a documentation update, flag it for an explicit follow-up. Never push directly to the base branch as part of finalization.

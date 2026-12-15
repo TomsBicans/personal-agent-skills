@@ -1,6 +1,6 @@
 ---
 name: software-feature-workflow
-description: Implement or resume a repository task, start a Git feature branch, publish a draft PR, hand off for review or testing, mark a PR ready, or merge an approved revision.
+description: Implement or resume a repository task, start a Git feature branch, publish a draft PR, hand off for review or testing, finalize task documentation before merge, mark a PR ready, or merge an approved revision.
 ---
 
 # Software feature workflow
@@ -14,7 +14,8 @@ When given a repository task, read its latest record and follow the [task lifecy
 - Resolve the ID across the current checkout and existing feature worktrees before creating a branch. Check scope, dependencies and acceptance. Surface material gaps before implementing. Resume from actual work and the checkpoint.
 - Ensure the approved record is available in the implementation checkout. If it exists only as a local edit elsewhere, preserve the original and bring the task into the feature worktree without overwriting divergent edits. Identify the authoritative copy in the handoff.
 - Set `in-progress` on start or resume. Checkpoint meaningful milestones and any pause or blocker. At handoff, record `review` with verification results and remaining acceptance steps. Tie evidence to the revision tested. Avoid changing a published revision just to record its own SHA.
-- Record `done` only after confirming required acceptance and integration. Task status never authorizes publishing or merging.
+- When asked to finalize, follow the task skill's pre-merge procedure. Keep the accepted implementation SHA as the evidence reference. Commit the `done` record and related docs together on the feature branch, then verify the diff from that SHA contains only the intended documentation. Task status never authorizes publishing or merging.
+- After an authorized push, check CI and approvals on the new PR head. Report pending or failed gates and withhold merge until resolved. Never transfer merge approval from the tested SHA or add another commit just to record the docs commit's checks. If implementation changes again, reopen the task, reverify and refresh the evidence before finalizing again.
 
 ## Start or resume
 
@@ -33,5 +34,5 @@ When given a repository task, read its latest record and follow the [task lifecy
 
 ## Mark ready or merge
 
-- Change readiness when authorized. Before merging, resolve the approved SHA, confirm it still matches the PR head, and check readiness, required CI and approvals, mergeability, and any required user acceptance. If a corrective push changes the head, obtain approval for the new revision. Wait for in-flight checks if the user requested end-to-end completion and the checks are still progressing.
+- Change readiness when authorized. Before merging, resolve the approved SHA, confirm it still matches the PR head, and check readiness, required CI and approvals, mergeability, and any required user acceptance. If any push changes the head, obtain approval for the new revision. Wait for in-flight checks if the user requested end-to-end completion and the checks are still progressing.
 - Merge only with authorization and follow the repository's merge strategy or queue. Use a host operation that guards the expected head where available, such as `gh pr merge <pr> --match-head-commit <sha>`. Verify whether the PR merged or entered the queue. After a publication or merge error, check the remote state before retrying.
